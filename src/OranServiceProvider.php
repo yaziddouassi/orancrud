@@ -22,6 +22,7 @@ class OranServiceProvider extends ServiceProvider
     {
            $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
            $this->commands([
+            \Oran\Crud\Commands\MakeCrudCommand::class,
             \Oran\Crud\Commands\InstallorCommand::class,
         ]);
     }
