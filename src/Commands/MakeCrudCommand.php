@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 /**
  * php artisan oran:make-crud
  *
- * Generates an Oran CRUD in 4 possible formats:
+ * Generates an Oran CRUD in 4 possible formats (panel is always "admin"):
  *   - form-listing   : normal form (modals), listing only
  *   - wizard-listing : wizard form (modals), listing only
  *   - form-resource  : normal form, full resource (listing + create page + edit page)
@@ -20,12 +20,14 @@ use Illuminate\Support\Str;
 class MakeCrudCommand extends Command
 {
     protected $signature = 'oran:make-crud
-                            {--panel= : Panel name (must exist in config/oran.php > panelList)}
                             {--model= : Model name (must exist in config/oran.php > modelList)}
                             {--format= : form-listing | wizard-listing | form-resource | wizard-resource}
                             {--force : Overwrite existing files without asking}';
 
     protected $description = 'Generate an Oran CRUD (normal form or wizard, listing only or full resource)';
+
+    /** The panel is always "admin" */
+    protected const PANEL = 'admin';
 
     /** Format key => label shown in the prompt */
     protected const FORMATS = [
@@ -44,13 +46,7 @@ class MakeCrudCommand extends Command
 
     public function handle(): int
     {
-        $panels = array_values((array) config('oran.panelList', []));
         $models = array_values((array) config('oran.modelList', []));
-
-        if (empty($panels)) {
-            $this->error('No panel found. Add some in config/oran.php > panelList.');
-            return self::FAILURE;
-        }
 
         if (empty($models)) {
             $this->error('No model found. Add some in config/oran.php > modelList.');
@@ -59,11 +55,7 @@ class MakeCrudCommand extends Command
 
         // ---- Questions -------------------------------------------------------------
 
-        $panel = $this->option('panel') ?: $this->choice('Which panel?', $panels, 0);
-        if (!in_array($panel, $panels, true)) {
-            $this->error("Panel [{$panel}] is not registered in config/oran.php > panelList.");
-            return self::FAILURE;
-        }
+        $panel = self::PANEL;
 
         $model = $this->option('model') ?: $this->choice('Which model?', $models, 0);
         if (!in_array($model, $models, true)) {
