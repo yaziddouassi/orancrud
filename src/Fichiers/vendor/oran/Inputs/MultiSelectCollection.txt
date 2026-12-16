@@ -1,4 +1,4 @@
-   <template>
+  <template>
   <div class="boite w-full mb-[5px]">
     <div>
       <span class="font-bold">{{ opts.label }}</span>
@@ -26,10 +26,10 @@
 
         <div
           v-if="opts.lazyLoad"
-          class="w-[50px] pt-[13px] pl-[11px] h-[50px] bg-white border-[darkblue] border-[1px] cursor-pointer"
+          class="w-[50px] pt-[13px] pl-[8px] h-[50px] bg-white border-[darkblue] border-[1px] cursor-pointer"
           @click.stop="rechercher()"
         >
-          <span class="material-icons">search</span>
+          <Icon icon="mdi:search" height="24px" width="24px" />
         </div>
       </div>
 
@@ -112,6 +112,7 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 import axios from 'axios';
 import { Input } from '../stores/input';
+import { Icon } from '@iconify/vue';
 
 const props = defineProps({
   FormKey: { type: String },
